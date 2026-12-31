@@ -2,7 +2,7 @@
 <project>
 	<!-- _________________________ Application Settings _________________________ -->
 
-	<app title="FNF': Psych Engine 0.7.3" file="PsychMobile0.7.3" packageName="com.shadowmario.psychengine073" package="com.shadowmario.psychengine073" main="Main" version="1.2.2" company="ShadowMario" />
+	<app title="FNF It's 777" file="FNFIts777" packageName="com.777gdonline.fnfits777" package="com.777gdonline.fnfits777" main="Main" version="1.0.0" company="777GDONLINE" />
 
 	<!--Switch Export with Unique ApplicationID and Icon-->
 	<set name="APP_ID" value="0x0100f6c013bbc000" />
@@ -136,7 +136,7 @@
 		<android extension="mobile.backend.java.FileUtils" />
 	
 	    <android target-sdk-version="34" minimum-sdk-version="24" />
-		<certificate path="key.keystore" password="psychport" alias="psychport" alias-password="psychport" />
+		<!-- Release signing will be configured for the final Android build. -->
     </section>
     
     <!-- IOS stuff -->
