@@ -75,16 +75,19 @@ class MobileHitbox extends TouchInputManager
 		var hitboxHeight:Int = hasExtraButtons ? Std.int(FlxG.height * 0.75) : FlxG.height;
 		var extraHeight:Int = hasExtraButtons ? Std.int(FlxG.height * 0.25) : 0;
 
-		var buttonWidth:Int = Std.int(FlxG.width / 4);
 		var mainData = [
 			{color: 0xFF00FF, ids: [TouchInputID.NOTE_LEFT]},
 			{color: 0x00FFFF, ids: [TouchInputID.NOTE_DOWN]},
 			{color: 0x00FF00, ids: [TouchInputID.NOTE_UP]},
 			{color: 0xFF0000, ids: [TouchInputID.NOTE_RIGHT]}
 		];
-		
+
+		// Calculate each edge independently so the four hitboxes cover the
+		// complete screen width, including any pixels left by integer division.
 		for (i in 0...mainData.length) {
-			var btn = createHint(i * buttonWidth, hitboxY, buttonWidth, hitboxHeight, mainData[i].color, mainData[i].ids);
+			var buttonX:Int = Std.int(i * FlxG.width / mainData.length);
+			var nextButtonX:Int = Std.int((i + 1) * FlxG.width / mainData.length);
+			var btn = createHint(buttonX, hitboxY, nextButtonX - buttonX, hitboxHeight, mainData[i].color, mainData[i].ids);
 			add(btn);
 			buttons.push(btn);
 		}
